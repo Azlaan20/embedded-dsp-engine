@@ -1,0 +1,23 @@
+[
+ {"id": "D1", "what": "500 random filters: largest difference of the frequency response to SciPy, dB", "limit": "<= 0.001"},
+ {"id": "D2", "what": "500 random filters: gain above 0 dB, dB", "limit": "<= 0.01"},
+ {"id": "D3", "what": "500 random filters: RMS error to SciPy, float, worst, dB", "limit": "<= -80"},
+ {"id": "D4", "what": "500 random filters: RMS error to SciPy, fixed point, worst, dB", "limit": "<= -80"},
+ {"id": "D5", "what": "500 random filters: largest single error, share of the full range", "limit": "<= 0.0001"},
+ {"id": "D6", "what": "Comparison: share of the filters with more than 1 % error as one fraction in float", "limit": ">= 0.25"},
+ {"id": "D7", "what": "Comparison: worst error of ordinary float biquads above that of the engine, dB", "limit": ">= 20"},
+ {"id": "D8", "what": "200 random FIR filters: ripple in the pass band, float and 16 bit, dB", "limit": "<= 0.2"},
+ {"id": "D9", "what": "200 random FIR filters: missing to the attenuation asked for (16 bit: at most 60 dB asked), dB", "limit": "<= 4"},
+ {"id": "D10", "what": "Mains tone at 50 or 60 Hz behind the notch, float and fixed point, dB", "limit": "<= -60"},
+ {"id": "D11", "what": "Largest error after a million samples, share of the full range", "limit": "<= 0.00001"},
+ {"id": "D12", "what": "Left over after the input has stopped, share of the full range", "limit": "<= 0.000001"},
+ {"id": "D13", "what": "100 disturbed streams: wrong decisions about gaps, repeats, clipping and invalid values", "limit": "<= 0"},
+ {"id": "D14", "what": "100 disturbed streams: error after the warm-up that follows a long gap, share of the signal range", "limit": "<= 0.03"},
+ {"id": "D15", "what": "EEG of 20 persons: RMS error to SciPy, float and fixed point, dB", "limit": "<= -80"},
+ {"id": "D16", "what": "EEG of 20 persons: error of the band powers to SciPy, share", "limit": "<= 0.001"},
+ {"id": "D17", "what": "EEG with added mains hum: gain in signal-to-noise ratio, worst, dB", "limit": ">= 40"},
+ {"id": "D18", "what": "Emulated Cortex-M4F: filters with another result than on the PC", "limit": "<= 0"},
+ {"id": "D19", "what": "Emulated Cortex-M4F: instructions per sample for notch and band-pass", "limit": "<= 1000"},
+ {"id": "D20", "what": "Cortex-M4F: flash of the test program with everything, bytes", "limit": "<= 32768"},
+ {"id": "D21", "what": "Cortex-M4F: RAM of stream and spectrum, bytes", "limit": "<= 24576"}
+]
