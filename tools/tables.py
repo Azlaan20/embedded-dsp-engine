@@ -7,7 +7,7 @@ from freeze import ROOT
 
 
 def main() -> int:
-    criteria = json.loads((ROOT / "results/heldout.json").read_text(encoding="utf8"))["criteria"]
+    criteria = json.loads((ROOT / "results/heldout_2.json").read_text(encoding="utf8"))["criteria"]
     rows = ["| | Measured | Limit | Result | |", "|---|---|---|---|---|"]
     for c in criteria:
         limit = c["limit"].replace(">=", "≥").replace("<=", "≤").replace("-", "−")

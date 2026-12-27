@@ -42,7 +42,7 @@ int32_t FixedCascade::process(int32_t x) {
     s -= static_cast<int64_t>(c.a1) * z.y1;
     s -= static_cast<int64_t>(c.a2) * z.y2;
     const int64_t y = s >> 30;
-    z.rest = static_cast<int32_t>(s - (y << 30));
+    z.rest = static_cast<int32_t>(s - y * (int64_t(1) << 30));
     z.x2 = z.x1;
     z.x1 = x;
     z.y2 = z.y1;

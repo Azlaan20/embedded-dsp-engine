@@ -67,8 +67,8 @@ enum class PushResult : uint8_t { Ok, Rejected, NotReady };
 
 class Stream {
  public:
-  static constexpr uint32_t kBuffer = 256;
-  static constexpr int kMaxFill = 16;
+  enum : uint32_t { kBuffer = 256 };
+  enum : int { kMaxFill = 16 };
 
   DesignError begin(const Config& c);
   // time_us may run over after 71 minutes. A value that is not finite counts as missing.

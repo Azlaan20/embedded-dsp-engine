@@ -10,7 +10,7 @@ void fft(float* re, float* im, int n, const float* w, int stride);
 
 class Spectrum {
  public:
-  static constexpr int kMaxLength = 1024;
+  enum : int { kMaxLength = 1024 };
   bool begin(int length, double fs);   // 32 to 1024, power of two
   void reset();
   void add(float x);
