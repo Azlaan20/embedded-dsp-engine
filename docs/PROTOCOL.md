@@ -13,7 +13,7 @@
 Seeds and persons come from the hash of the commit that contains this freeze. The hash does not exist before the commit, so nobody can look at them first.
 
 **Rules**
-1. The held-out run is made once. Its result stays in `results/heldout.json`, also if limits are missed.
+1. The held-out run is made once. Its result stays in `results/heldout_1.json`, also if limits are missed.
 2. No limit is changed afterwards. A later version needs a new freeze and new seeds.
 3. 16-bit and 32-bit samples end at full scale. For these the reference is limited to the same range.
 4. The comparison filters get the same coefficients as the engine, only in another structure.

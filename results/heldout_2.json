@@ -1,0 +1,286 @@
+{
+ "freeze_commit": "6e79a0c91cae279f6193e3d86ff0c15f58384f1f",
+ "criteria": [
+  {
+   "id": "D1",
+   "what": "500 random filters: largest difference of the frequency response to SciPy, dB",
+   "limit": "<= 0.001",
+   "value": 5.656e-09,
+   "met": true
+  },
+  {
+   "id": "D2",
+   "what": "500 random filters: gain above 0 dB, dB",
+   "limit": "<= 0.01",
+   "value": 1.114e-11,
+   "met": true
+  },
+  {
+   "id": "D3",
+   "what": "500 random filters: RMS error to SciPy, float, worst, dB",
+   "limit": "<= -80",
+   "value": -97.9,
+   "met": true
+  },
+  {
+   "id": "D4",
+   "what": "500 random filters: RMS error to SciPy, fixed point, worst, dB",
+   "limit": "<= -80",
+   "value": -86.5,
+   "met": true
+  },
+  {
+   "id": "D5",
+   "what": "500 random filters: largest single error, share of the full range",
+   "limit": "<= 0.0001",
+   "value": 1.023e-05,
+   "met": true
+  },
+  {
+   "id": "D6",
+   "what": "Comparison: share of the filters with more than 1 % error as one fraction in float",
+   "limit": ">= 0.25",
+   "value": 0.466,
+   "met": true
+  },
+  {
+   "id": "D7",
+   "what": "Comparison: worst error of ordinary float biquads above that of the engine, dB",
+   "limit": ">= 20",
+   "value": 41.89,
+   "met": true
+  },
+  {
+   "id": "D8",
+   "what": "200 random FIR filters: ripple in the pass band, float and 16 bit, dB",
+   "limit": "<= 0.2",
+   "value": 0.1074,
+   "met": true
+  },
+  {
+   "id": "D9",
+   "what": "200 random FIR filters: missing to the attenuation asked for (16 bit: at most 60 dB asked), dB",
+   "limit": "<= 4",
+   "value": 2.385,
+   "met": true
+  },
+  {
+   "id": "D10",
+   "what": "Mains tone at 50 or 60 Hz behind the notch, float and fixed point, dB",
+   "limit": "<= -60",
+   "value": -101.9,
+   "met": true
+  },
+  {
+   "id": "D11",
+   "what": "Largest error after a million samples, share of the full range",
+   "limit": "<= 0.00001",
+   "value": 4.75e-07,
+   "met": true
+  },
+  {
+   "id": "D12",
+   "what": "Left over after the input has stopped, share of the full range",
+   "limit": "<= 0.000001",
+   "value": 3.725e-08,
+   "met": true
+  },
+  {
+   "id": "D13",
+   "what": "100 disturbed streams: wrong decisions about gaps, repeats, clipping and invalid values",
+   "limit": "<= 0",
+   "value": 0.0,
+   "met": true
+  },
+  {
+   "id": "D14",
+   "what": "100 disturbed streams: error after the warm-up that follows a long gap, share of the signal range",
+   "limit": "<= 0.03",
+   "value": 0.003586,
+   "met": true
+  },
+  {
+   "id": "D15",
+   "what": "EEG of 20 persons: RMS error to SciPy, float and fixed point, dB",
+   "limit": "<= -80",
+   "value": -110.9,
+   "met": true
+  },
+  {
+   "id": "D16",
+   "what": "EEG of 20 persons: error of the band powers to SciPy, share",
+   "limit": "<= 0.001",
+   "value": 4.642e-07,
+   "met": true
+  },
+  {
+   "id": "D17",
+   "what": "EEG with added mains hum: gain in signal-to-noise ratio, worst, dB",
+   "limit": ">= 40",
+   "value": 63.32,
+   "met": true
+  },
+  {
+   "id": "D18",
+   "what": "Emulated Cortex-M4F: filters with another result than on the PC",
+   "limit": "<= 0",
+   "value": 0.0,
+   "met": true
+  },
+  {
+   "id": "D19",
+   "what": "Emulated Cortex-M4F: instructions per sample for notch and band-pass",
+   "limit": "<= 1000",
+   "value": 379.7,
+   "met": true
+  },
+  {
+   "id": "D20",
+   "what": "Cortex-M4F: flash of the test program with everything, bytes",
+   "limit": "<= 32768",
+   "value": 27970.0,
+   "met": true
+  },
+  {
+   "id": "D21",
+   "what": "Cortex-M4F: RAM of stream and spectrum, bytes",
+   "limit": "<= 24576",
+   "value": 20960.0,
+   "met": true
+  }
+ ],
+ "filters": {
+  "response_db": 5.655685697547597e-09,
+  "over_0_db": 1.1139910893616429e-11,
+  "largest_error": 1.022962449273579e-05,
+  "error_db": {
+   "float": {
+    "median": -129.1352079932795,
+    "worst": -97.90451431087757
+   },
+   "fixed": {
+    "median": -138.43395891398518,
+    "worst": -86.50037409849043
+   },
+   "double": {
+    "median": -279.789400994503,
+    "worst": -236.0010682716086
+   },
+   "fraction float": {
+    "median": -50.47952062415915,
+    "worst": 999.0
+   },
+   "biquads float": {
+    "median": -107.90423133357973,
+    "worst": -56.01569599631418
+   },
+   "biquads 16 bit": {
+    "median": -37.69412023705398,
+    "worst": 16.52986814028627
+   },
+   "fraction double": {
+    "median": -224.30001840608594,
+    "worst": 2906.8447909700963
+   }
+  },
+  "error_above_1_percent": {
+   "float": 0.0,
+   "fixed": 0.0,
+   "double": 0.0,
+   "fraction float": 0.466,
+   "biquads float": 0.0,
+   "biquads 16 bit": 0.528,
+   "fraction double": 0.066
+  }
+ },
+ "fir": {
+  "coefficients": 5.662137425588298e-15,
+  "ripple_float_db": 0.10649387101785815,
+  "missing_float_db": 1.4011764142897931,
+  "ripple_q15_db": 0.10735450942779369,
+  "missing_q15_db": 2.384525133277606
+ },
+ "notch": {
+  "float": -101.87887772447267,
+  "fixed": -125.51883014101429
+ },
+ "long": {
+  "error_after_a_million": 4.75004159117276e-07,
+  "left_after_silence": 3.725290298461914e-08
+ },
+ "streams": {
+  "wrong_decisions": 0,
+  "all_finite": true,
+  "error_after_warm_up": 0.0035859936861281127,
+  "long_gaps": 237,
+  "longest_warm_up_s": 3.8
+ },
+ "recordings": {
+  "subjects": [
+   7,
+   31,
+   32,
+   37,
+   40,
+   43,
+   52,
+   61,
+   63,
+   65,
+   68,
+   74,
+   77,
+   78,
+   87,
+   89,
+   97,
+   98,
+   104,
+   105
+  ],
+  "error_db": {
+   "float": -110.85426109997027,
+   "fixed": -111.99889500430862
+  },
+  "band_power_error": 4.6422728983142036e-07,
+  "hum_gain_db": 63.32332478842809,
+  "more_alpha_with_eyes_closed": "19 of 20"
+ },
+ "target": {
+  "filters": {
+   "stream_float": {
+    "checksum": "2195c9ae",
+    "same_as_pc": true,
+    "instructions_per_sample": 325.7
+   },
+   "stream_fixed": {
+    "checksum": "977f0f9c",
+    "same_as_pc": true,
+    "instructions_per_sample": 379.7
+   },
+   "fir_float_101": {
+    "checksum": "7266d370",
+    "same_as_pc": true,
+    "instructions_per_sample": 627.9
+   },
+   "fir_q15_101": {
+    "checksum": "4aea1611",
+    "same_as_pc": true,
+    "instructions_per_sample": 566.9
+   },
+   "welch_256": {
+    "checksum": "5955af3c",
+    "same_as_pc": true,
+    "instructions_per_sample": 197.5
+   }
+  },
+  "flash": 27972,
+  "ram_bytes": {
+   "stream": 4536,
+   "spectrum": 16424,
+   "fir_fixed": 416,
+   "fir_float": 816
+  },
+  "compiler": "14.2.1"
+ }
+}

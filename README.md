@@ -18,13 +18,16 @@ A small C++ library that filters sensor signals sample by sample on a microcontr
 |---|---|
 | **Goal** | Filters for microcontrollers that stay accurate where the usual textbook forms fail |
 | **My role** | Solo project, developed with AI-assisted programming tools |
-| **Result** | Error below 0.005 % against SciPy for 500 random filters. The same filters written as one fraction in float failed in 45 % of the cases |
+| **Result** | Error below 0.005 % against SciPy for 500 random filters. The same filters written as one fraction in float failed in 47 % of the cases |
 | **What I learned** | How the structure of a filter decides about its rounding errors |
 | **Technology stack** | C++11, fixed point, ARM GCC, QEMU, SciPy, CMake, WebAssembly, GitHub Actions |
 
 ## Results
 
-Code, comparison and [21 limits](configs/criteria.json) were fixed and published before the test data was chosen. The held-out run was made once: **21 of 21 limits met.** [Protocol](docs/PROTOCOL.md), [stored result](results/heldout.json)
+Code, comparison and [21 limits](configs/criteria.json) were fixed and published before the test data was chosen. Each version was scored once.
+
+- **First version: 21 of 21 limits met.** [Protocol](docs/PROTOCOL.md), [result](results/heldout_1.json)
+- **Version 1.0.1: 21 of 21 met**, with new filters and 20 new persons. A repair of the code after the first run made this second one necessary. [Protocol](docs/PROTOCOL_2.md), [result](results/heldout_2.json)
 
 <p align="center"><img src="docs/figures/accuracy.png" width="820" alt="Error to SciPy over the lower corner of a band-pass. The engine stays below minus 105 dB. The textbook forms lose accuracy at low corners, two of them completely."></p>
 
@@ -32,11 +35,11 @@ Code, comparison and [21 limits](configs/criteria.json) were fixed and published
 
 | 500 random filters | Typical error | Worst error |
 |---|---|---|
-| **Engine, fixed point 32 bit** | −138 dB | **−87 dB** |
-| **Engine, float** | −128 dB | **−95 dB** |
-| Textbook: biquads, float | −107 dB | −52 dB |
+| **Engine, fixed point 32 bit** | −138 dB | **−86 dB** |
+| **Engine, float** | −129 dB | **−98 dB** |
+| Textbook: biquads, float | −108 dB | −56 dB |
 | Textbook: one fraction, float | −50 dB | grows without end |
-| Textbook: biquads, 16 bit | −36 dB | larger than the signal |
+| Textbook: biquads, 16 bit | −38 dB | larger than the signal |
 
 | Notch and band-pass on the emulated Cortex-M4F | Float | Fixed point |
 |---|---|---|
@@ -44,7 +47,7 @@ Code, comparison and [21 limits](configs/criteria.json) were fixed and published
 | Same output as on the PC | bit by bit | bit by bit |
 
 - **100 disturbed streams** with jitter, gaps, repeated samples, invalid values and clipping: no wrong decision
-- **EEG of 20 persons:** error to SciPy below −108 dB, added 60 Hz hum reduced by at least 63 dB
+- **EEG of 20 persons:** error to SciPy below −110 dB, added 60 Hz hum reduced by at least 63 dB
 - **Memory:** 4.5 KB RAM for a stream, 16.4 KB for spectra up to 1,024 samples, 28 KB flash for the test program with everything
 
 ## Use
