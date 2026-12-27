@@ -68,7 +68,36 @@ def eeg() -> None:
     fig.savefig(OUT / "eeg.png", dpi=150)
 
 
+def response() -> None:
+    """Magnitude and delay, measured with an impulse that runs through the C++ filters."""
+    fs, n = 250.0, 1 << 17
+    s = spec("bandpass", 4, fs, 0.5, 40.0, 50.0)
+    x = np.zeros(n)
+    x[0] = 0.5
+    f = np.fft.rfftfreq(n, 1 / fs)
+    exact = sg.sosfreqz(reference(s), f, fs=fs)[1]
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.9), layout="constrained")
+    delays = {}
+    for name, colour, width in (("double", "#c2c9cf", 5), ("float", BLUE, 2), ("fixed", ORANGE, 1)):
+        h = exact if name == "double" else np.fft.rfft(run(name, s, x)) / 0.5
+        label = {"double": "SciPy", "float": "engine, float", "fixed": "engine, fixed point"}[name]
+        ax[0].semilogx(f[1:], np.maximum(db(np.abs(h[1:])), -140), color=colour, lw=width, label=label)
+        delay = -np.diff(np.unwrap(np.angle(h))) / np.diff(2 * np.pi * f) * 1000
+        ax[1].semilogx(f[1:], delay, color=colour, lw=width)
+        delays[label] = {hz: round(float(delay[int(hz * n / fs)]), 1) for hz in (1, 2, 5, 10, 20, 30)}
+    for a, ticks in zip(ax, ([0.1, 1, 10, 100], [0.5, 1, 10, 40]), strict=True):
+        a.set_xticks(ticks, [f"{t:g}" for t in ticks])
+        a.minorticks_off()
+        a.set_xlabel("Hz")
+    ax[0].set(ylabel="gain, dB", ylim=(-100, 5), xlim=(0.05, 125))
+    ax[1].set(ylabel="group delay, ms", ylim=(0, 900), xlim=(0.4, 45))
+    ax[0].legend(frameon=False, loc="lower center")
+    fig.savefig(OUT / "response.png", dpi=150)
+    print(delays)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    response()
     accuracy()
     eeg()
