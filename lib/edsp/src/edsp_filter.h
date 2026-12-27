@@ -64,8 +64,8 @@ class FixedCascade {
   uint32_t saturations() const { return saturations_; }
 
  private:
-  static constexpr int kHeadroom = 4;
-  static constexpr int64_t kStageTop = (int64_t(1) << 30) - 1;  // 8 times the largest input
+  enum : int { kHeadroom = 4 };
+  enum : int64_t { kStageTop = (int64_t(1) << 30) - 1 };  // 8 times the largest input
   struct C {
     int32_t b0, b1, b2, a1, a2;
   };

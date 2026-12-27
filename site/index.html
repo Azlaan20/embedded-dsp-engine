@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal filters for microcontrollers, in the browser</title>
+<meta name="description" content="A C++ signal processing engine for microcontrollers, compiled to WebAssembly. Change the filter, add mains hum or gaps and compare float, fixed point and two textbook forms.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Signal filters for microcontrollers, in the browser</h1>
+    <p class="notice"><strong>Everything here is calculated now, by the same C++ code that is built for a Cortex-M4F.</strong> The input is a public EEG recording or a synthetic signal, not a live measurement. Not for diagnosis.</p>
+  </header>
+
+  <div class="tabs" id="cases" role="group" aria-label="Example"></div>
+  <p id="note" class="origin"></p>
+
+  <fieldset>
+    <legend>Signal</legend>
+    <label>Source <select id="source"><option value="eeg">EEG recording</option><option value="tones">synthetic: 3 tones</option><option value="step">synthetic: steps</option><option value="sweep">synthetic: sweep</option></select></label>
+    <label>60 Hz hum <input id="hum" type="range" min="0" max="200" step="5"></label>
+    <label>Noise <input id="noise" type="range" min="0" max="100" step="5"></label>
+    <label><input id="clip" type="checkbox"> clipping</label>
+    <label><input id="gaps" type="checkbox"> missing samples</label>
+  </fieldset>
+  <fieldset>
+    <legend>Filter</legend>
+    <label>Calculated in <select id="kernel"><option value="0">engine, float</option><option value="1">engine, fixed point 32 bit</option><option value="2">textbook: one fraction, float</option><option value="3">textbook: biquads, 16 bit</option></select></label>
+    <label>Type <select id="kind"><option value="2">band-pass</option><option value="0">low-pass</option><option value="1">high-pass</option></select></label>
+    <label>From <input id="f1" type="number" min="0.05" max="79" step="0.05"> Hz</label>
+    <label id="f2label">to <input id="f2" type="number" min="0.1" max="79" step="0.5"> Hz</label>
+    <label>Order <select id="order"><option>2</option><option>4</option><option>6</option></select></label>
+    <label><input id="notch" type="checkbox"> notch at 60 Hz</label>
+  </fieldset>
+  <p id="problem" class="problem" role="status"></p>
+
+  <dl class="tiles">
+    <div><dt>Error to double precision</dt><dd id="error">–</dd></div>
+    <div><dt>Error to SciPy</dt><dd id="scipy">–</dd></div>
+    <div><dt>Hum left</dt><dd id="left">–</dd></div>
+    <div><dt>Filled / long gaps</dt><dd id="found">–</dd></div>
+    <div><dt>Time per sample, here</dt><dd id="speed">–</dd></div>
+  </dl>
+
+  <figure>
+    <h2 class="small">Signal over time</h2>
+    <canvas id="time" role="img" aria-label="Input and filtered signal over time"></canvas>
+    <figcaption><span class="key">input</span> <span class="key done">filtered</span> <span class="key wrong">filled sample or filter still settling</span></figcaption>
+    <h2 class="small">Spectrum</h2>
+    <canvas id="freq" role="img" aria-label="Power spectrum of the input and of the filtered signal"></canvas>
+    <figcaption><span class="key">input</span> <span class="key done">filtered</span></figcaption>
+  </figure>
+
+  <section>
+    <h2>What to look at</h2>
+    <ul>
+      <li><strong>Very low corner:</strong> the two textbook forms lose the signal or grow without end. The engine keeps an error below one part in ten thousand, with the same coefficients.</li>
+      <li><strong>Missing samples:</strong> the engine sees gaps from the time stamps. It fills short ones with a straight line and starts again after long ones. The textbook forms do not notice them.</li>
+      <li><strong>Clipping:</strong> no filter brings back what is cut off. The engine only marks it.</li>
+      <li>The time per sample is measured in this browser. It says nothing about a microcontroller. There, about 330 to 380 instructions per sample were counted in an emulator.</li>
+    </ul>
+    <p>The scored result with 500 random filters is in the <a href="https://github.com/Azlaan20/embedded-dsp-engine#results">README</a>.</p>
+  </section>
+
+  <footer>
+    <p>EEG: person 1, channel Oz, eyes closed, 20 s from the <a href="https://doi.org/10.13026/C28G6P">EEG Motor Movement/Imagery Dataset</a> by G. Schalk and others, PhysioNet, <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>, rounded to 0.1 µV. The result from SciPy was calculated in advance.
+    Code: <a href="https://github.com/Azlaan20/embedded-dsp-engine">github.com/Azlaan20/embedded-dsp-engine</a></p>
+  </footer>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -266,7 +266,8 @@ def main() -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", a.commit):
         raise SystemExit("full commit hash needed")
     seed = int(hashlib.sha256(a.commit.encode()).hexdigest()[:12], 16)
-    pool = [s for s in range(6, 110) if s not in data.OTHER_RATE]
+    first = json.loads((ROOT / "results/heldout_1.json").read_text(encoding="utf8"))["recordings"]["subjects"]
+    pool = [s for s in range(6, 110) if s not in data.OTHER_RATE and s not in first]
     subjects = sorted(int(s) for s in np.random.default_rng(seed).choice(pool, 20, replace=False))
     if a.rehearsal:
         subjects = data.DEVELOPMENT
