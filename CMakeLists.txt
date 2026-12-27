@@ -25,7 +25,7 @@ target_include_directories(edsp PUBLIC lib/edsp/src)
 target_compile_options(edsp PRIVATE -Wconversion -Werror)
 set_target_properties(edsp PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED ON)
 if(COVERAGE)
-  target_compile_options(edsp PRIVATE -O0 --coverage)
+  target_compile_options(edsp PUBLIC -O0 --coverage)
   target_link_options(edsp PUBLIC --coverage)
 endif()
 

@@ -1,0 +1,7 @@
+gcovr
+matplotlib
+numpy
+pyedflib
+ruff
+scipy
+ziglang==0.17.1
