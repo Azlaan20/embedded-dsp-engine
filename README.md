@@ -16,7 +16,7 @@ A small C++ library that filters sensor signals sample by sample on a microcontr
 
 The usual textbook forms of a filter can fail on a microcontroller: written as one fraction in float, 47 % of 500 random filters did. This library stays below 0.005 % error against SciPy for the same 500. The reason is the structure of the filter, which decides about its rounding errors, and that is what I learned here.
 
-Written alone, with AI-assisted programming tools, in C++11 and fixed point. ARM GCC and QEMU run the tests, WebAssembly the browser version.
+The code is C++11, in float and fixed point. ARM GCC and QEMU run the tests, WebAssembly the browser version.
 
 ## Results
 
