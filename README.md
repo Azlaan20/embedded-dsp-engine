@@ -12,15 +12,11 @@ A small C++ library that filters sensor signals sample by sample on a microcontr
 
 *Data: person 1 of the [EEG Motor Movement/Imagery Dataset](https://doi.org/10.13026/C28G6P), PhysioNet, ODC-By 1.0. The hum was added.*
 
-## At a glance
+## Why another filter library
 
-| | |
-|---|---|
-| **Goal** | Filters for microcontrollers that stay accurate where the usual textbook forms fail |
-| **My role** | Solo project, developed with AI-assisted programming tools |
-| **Result** | Error below 0.005 % against SciPy for 500 random filters. The same filters written as one fraction in float failed in 47 % of the cases |
-| **What I learned** | How the structure of a filter decides about its rounding errors |
-| **Technology stack** | C++11, fixed point, ARM GCC, QEMU, SciPy, CMake, WebAssembly, GitHub Actions |
+The usual textbook forms of a filter can fail on a microcontroller: written as one fraction in float, 47 % of 500 random filters did. This library stays below 0.005 % error against SciPy for the same 500. The reason is the structure of the filter, which decides about its rounding errors, and that is what I learned here.
+
+Written alone, with AI-assisted programming tools, in C++11 and fixed point. ARM GCC and QEMU run the tests, WebAssembly the browser version.
 
 ## Results
 
